@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBlog</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include("includes/navbar.ejs") %>
+
+        <div class="container">
+
+            <!-- Hero Section -->
+            <section class="hero">
+
+                <h1>Share Your Ideas With the World</h1>
+
+                <p>
+                    Create, publish, and explore blogs about programming,
+                    technology, and real learning experiences.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#blogs" class="btn">Read Blogs</a>
+                    <a href="/create" class="btn">Create Blog</a>
+                </div>
+
+            </section>
+
+            <!-- Latest Blogs -->
+            <h2 id="blogs" class="section-title">Latest Blogs</h2>
+
+            <% if (blogs.length===0) { %>
+
+                <h3>No blogs available.</h3>
+
+                <% } else { %>
+
+                    <% blogs.forEach((blog)=> { %>
+
+                        <div class="blog-card">
+
+                            <h3>
+                                <%= blog.title %>
+                            </h3>
+
+                            <div class="blog-info">
+                                <span><strong>Author:</strong>
+                                    <%= blog.author %>
+                                </span>
+                                <span><strong>Date:</strong>
+                                    <%= blog.date %>
+                                </span>
+                                <span><strong>Views:</strong>
+                                    <%= blog.views %>
+                                </span>
+                            </div>
+
+                            <p class="blog-content">
+                                <%= blog.content.substring(0,100) %>...
+                            </p>
+
+                            <a href="/blogs/<%= blog.id %>" class="read-more">
+                                Read More →
+                            </a>
+
+                        </div>
+
+                        <% }) %>
+
+             <% } %>              
+
+            </div>
+            <%- include("includes/footer.ejs") %>
+
+</body>
+
+</html>
